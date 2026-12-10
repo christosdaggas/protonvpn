@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Proton VPN
+Comment=Connect to Proton VPN
+Exec=proton-vpn-rs
+Icon=com.chrisdaggas.protonvpn
+TryExec=proton-vpn-rs
+Terminal=false
+Categories=Network;Security;
+StartupNotify=true
+X-GNOME-UsesNotifications=true
