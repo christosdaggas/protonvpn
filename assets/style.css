@@ -1,0 +1,362 @@
+/* Palette definitions are loaded with this sheet by the app's style manager. */
+@define-color accent_bg_color @accent;
+@define-color accent_fg_color @accent_ink;
+@define-color accent_color @accent_text;
+/* Dialogs that libadwaita and GTK draw themselves use the same surfaces. */
+@define-color window_bg_color @content;
+@define-color window_fg_color @ink;
+@define-color view_bg_color @field;
+@define-color view_fg_color @ink;
+@define-color popover_bg_color @popover;
+@define-color popover_fg_color @ink;
+@define-color dialog_bg_color @card;
+@define-color dialog_fg_color @ink;
+
+window, window.background {
+    background: @content;
+    color: @ink;
+}
+
+/* Text sizes follow the system font: 0.89em is 13 px at GNOME's default. */
+.window-title { font-weight: 700; }
+.section-title { font-size: 1.16em; font-weight: 700; }
+.state-title { font-size: 2.18em; font-weight: 700; letter-spacing: -0.02em; }
+.page-title { font-size: 1.64em; font-weight: 700; letter-spacing: -0.012em; }
+.setting-name, .server-name { font-weight: 600; }
+.subtitle, .setting-hint, .metric-label { font-size: 0.89em; color: @muted; }
+.state-note { font-size: 1.02em; color: @muted; }
+.error-text { font-size: 0.89em; font-weight: 500; color: @error; }
+link { color: @accent_text; }
+
+/* Disabled controls have their own colors: undo the theme's fading on top of them. */
+button:disabled, dropdown:disabled, entry:disabled, switch:disabled { filter: none; opacity: 1; }
+
+/* Buttons */
+button, dropdown > button {
+    min-height: 26px;
+    padding: 6px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: @button;
+    color: @ink;
+    font-weight: 600;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:hover, button:checked { background: @button_hover; }
+button:active { background: mix(@button_hover, @accent, 0.18); }
+button:disabled, button.primary:disabled, button.suggested-action:disabled {
+    background: @button;
+    color: @disabled;
+}
+button:focus-visible, dropdown:focus-within > button {
+    outline: 2px solid @focus;
+    outline-offset: -2px;
+}
+button.primary, button.suggested-action { background: @accent; color: @accent_ink; }
+button.primary:hover, button.suggested-action:hover { background: @accent_hover; }
+button.primary:focus-visible, button.suggested-action:focus-visible {
+    outline-color: @ink;
+    outline-offset: 1px;
+}
+button.text, button.link {
+    padding: 6px 12px;
+    background: transparent;
+    color: @accent_text;
+}
+button.text:hover, button.link:hover { background: @accent_soft; }
+button.link > label { text-decoration: none; }
+button.text:disabled, button.icon:disabled { background: transparent; }
+button.large { min-height: 30px; }
+button.flat, button.icon {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    background: transparent;
+}
+button.flat:hover, button.icon:hover, button.icon:checked, menubutton.icon > button:checked {
+    background: @button;
+}
+
+/* Header bars and window controls */
+headerbar, headerbar:backdrop {
+    min-height: 54px;
+    padding: 0 8px;
+    background: @content;
+    color: @ink;
+    box-shadow: none;
+    border: 0;
+}
+headerbar button {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    background: transparent;
+}
+headerbar button:hover, headerbar button:checked { background: @button; }
+windowcontrols { border-spacing: 8px; }
+windowcontrols > button, headerbar windowcontrols > button {
+    min-width: 24px;
+    min-height: 24px;
+    margin: 15px 2px;
+    padding: 0;
+    border-radius: 9999px;
+    background: @control;
+}
+windowcontrols > button:hover, headerbar windowcontrols > button:hover { background: @button_hover; }
+windowcontrols > button > image { padding: 0; background: none; }
+/* The map runs under these bars until the page is scrolled. */
+.workspace-header, .workspace-header:backdrop,
+.auth-header, .auth-header:backdrop { background: transparent; }
+.workspace-header.scrolled, .workspace-header.scrolled:backdrop {
+    background: @content;
+    box-shadow: 0 1px @divider;
+}
+
+/* Fields */
+entry, searchentry, passwordentry {
+    min-height: 36px;
+    padding: 0 12px;
+    background: @field;
+    border: 1px solid @field_line;
+    border-radius: 10px;
+    outline: 0;
+    box-shadow: none;
+    color: @ink;
+    caret-color: @ink;
+}
+entry.large { min-height: 40px; }
+entry:focus-within, searchentry:focus-within, passwordentry:focus-within {
+    border-color: @focus;
+    box-shadow: inset 0 0 0 1px @focus;
+}
+entry > text > placeholder, searchentry > text > placeholder { color: @faint; opacity: 1; }
+searchentry > image { color: @muted; }
+entry:disabled { color: @disabled; }
+dropdown > button {
+    min-height: 36px;
+    padding: 0 12px;
+    background: @field;
+    border: 1px solid @field_line;
+    font-weight: 400;
+}
+dropdown > button:hover, dropdown > button:checked { background: @row_hover; }
+dropdown:disabled > button { background: @field; color: @disabled; }
+textview.view { background: transparent; color: @ink; }
+textview.field {
+    border-radius: 10px;
+    background: @field;
+    box-shadow: inset 0 0 0 1px @field_line;
+}
+textview.field:focus-within { box-shadow: inset 0 0 0 2px @focus; }
+textview.view > text { background: transparent; }
+switch {
+    padding: 2px;
+    border: 1px solid @field_line;
+    border-radius: 9999px;
+    background: @button;
+}
+switch > slider {
+    min-width: 18px;
+    min-height: 18px;
+    background: @muted;
+    box-shadow: none;
+}
+switch:checked { background: @accent; border-color: transparent; }
+switch:checked > slider { background: @accent_ink; }
+switch:disabled, switch:checked:disabled { background: @button; border-color: @field_line; }
+switch:disabled > slider, switch:checked:disabled > slider { background: @disabled; }
+
+/* Locations */
+.catalog-pane { background: @sidebar; box-shadow: inset -1px 0 @divider; }
+.locations-header, .locations-header:backdrop {
+    min-height: 38px;
+    padding: 8px 10px 8px 12px;
+    background: transparent;
+}
+.catalog-filters { padding: 6px 12px 8px; }
+.catalog-filters > flowboxchild { padding: 0; }
+button.chip {
+    min-height: 22px;
+    padding: 4px 12px;
+    border-radius: 15px;
+    color: @muted;
+    font-size: 0.89em;
+    font-weight: 500;
+}
+button.chip:hover { color: @ink; }
+button.chip:checked { background: @accent_soft; color: @accent_text; font-weight: 600; }
+.catalog-place { padding: 2px 12px 6px 8px; }
+.catalog-action { padding: 2px 12px 10px; }
+.catalog-list { padding: 0 8px 12px; background: transparent; color: @ink; }
+.catalog-list > row {
+    min-height: 0;
+    padding: 0;
+    border-radius: 10px;
+    background: transparent;
+}
+.catalog-section-title {
+    min-height: 30px;
+    padding: 0 12px 6px;
+    color: @muted;
+    font-size: 0.89em;
+    font-weight: 600;
+}
+.location-row { border-radius: 10px; }
+.location-row:hover { background: @row_hover; }
+.location-row.chosen { background: @accent_soft; }
+button.catalog-row-button {
+    min-height: 40px;
+    padding: 6px 12px;
+    background: transparent;
+    font-weight: 400;
+}
+button.catalog-row-button:active { background: transparent; }
+.flag { min-width: 28px; }
+.server-detail { font-size: 0.89em; color: @muted; }
+.row-indicator { color: @faint; }
+.active-location { color: @protected_text; font-size: 0.89em; font-weight: 500; }
+.active-dot { min-width: 6px; min-height: 6px; border-radius: 3px; background: @protected; }
+.load-meter { min-width: 32px; min-height: 4px; border-radius: 2px; background: @field_line; }
+.load-meter > box { min-height: 4px; border-radius: 2px; background: @faint; }
+.load-text { font-size: 0.89em; color: @muted; font-feature-settings: "tnum"; }
+button.favorite-star {
+    min-width: 28px;
+    min-height: 28px;
+    margin-right: 6px;
+    padding: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: @muted;
+}
+button.favorite-star:hover { background: @button; color: @ink; }
+button.favorite-star.starred { color: @favorite_star; }
+.catalog-message { padding: 56px 28px 24px; }
+.catalog-notice {
+    margin: 0 12px 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: @error_soft;
+    color: @error;
+    font-size: 0.89em;
+}
+.skeleton { background: @button; border-radius: 5px; }
+
+/* Dashboard */
+.dashboard { padding: 66px 0 28px; }
+.state-icon { color: @faint; }
+.state-icon.progress { color: @progress; }
+.state-icon.protected { color: @protected; }
+.map-label {
+    padding: 8px 14px;
+    border: 1px solid @card_line;
+    border-radius: 12px;
+    background: @card;
+    box-shadow: 0 6px 18px @popover_shade;
+}
+.map-views, .settings-tabs {
+    border-spacing: 2px;
+    padding: 2px;
+    border: 1px solid @card_line;
+    border-radius: 11px;
+    background: @card;
+}
+.map-views > button {
+    min-height: 20px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: @muted;
+    font-size: 0.89em;
+    font-weight: 500;
+}
+.map-views > button:hover { color: @ink; }
+.map-views > button:checked { background: @button_hover; color: @ink; font-weight: 600; }
+.map-views > button:disabled { background: transparent; color: @disabled; }
+.dashboard-card {
+    min-height: 226px;
+    padding: 20px;
+    border: 1px solid @card_line;
+    border-radius: 18px;
+    background: @card;
+    box-shadow: 0 4px 16px @card_shade;
+}
+.dashboard-card.protection { padding: 14px 8px 14px 20px; }
+.metric-value { font-size: 1.02em; font-weight: 600; font-feature-settings: "tnum"; }
+.metric-value.empty { color: @faint; }
+.protection-icon { color: @faint; }
+.protection-icon.on { color: @protected; }
+
+/* Main menu */
+popover > contents {
+    padding: 6px;
+    border: 1px solid @card_line;
+    border-radius: 12px;
+    background: @popover;
+    color: @ink;
+    box-shadow: 0 8px 24px @popover_shade;
+}
+popover.primary-menu > contents { padding: 8px; border-radius: 16px; }
+.primary-menu separator { margin: 6px 8px; background: @divider; }
+button.menu-item {
+    min-height: 24px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 400;
+}
+button.menu-item:hover { background: @row_hover; }
+button.menu-item:disabled { background: transparent; }
+button.menu-item image { color: @muted; }
+button.menu-item:disabled image { color: @disabled; }
+.menu-shortcut { color: @faint; font-size: 0.89em; }
+.theme-switcher { padding: 10px 0 6px; }
+button.theme-button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: transparent;
+}
+button.theme-button:hover { border-color: @field_line; background: transparent; }
+button.theme-button:checked { border-color: @focus; background: transparent; }
+button.theme-button:focus-visible { outline-offset: 1px; }
+.theme-swatch { border-radius: 9999px; box-shadow: inset 0 0 0 1px @field_line; }
+.theme-swatch.system { background: linear-gradient(#f4f2fa 50%, #1b1925 50%); }
+.theme-swatch.light { background: #fdfcff; }
+.theme-swatch.dark { background: #1b1925; }
+.theme-name { font-size: 0.89em; color: @muted; }
+.theme-name.chosen { color: @ink; font-weight: 600; }
+
+/* Sign in */
+.field-name { font-size: 0.89em; font-weight: 500; color: @muted; }
+
+/* Settings */
+.settings-tabs { padding: 3px; background: @sidebar; }
+.settings-tabs > button {
+    min-width: 92px;
+    min-height: 20px;
+    border-radius: 9px;
+    background: transparent;
+    color: @muted;
+    font-weight: 500;
+}
+.settings-tabs > button:hover { color: @ink; }
+.settings-tabs > button:checked { background: @button_hover; color: @ink; font-weight: 600; }
+.settings-group {
+    border: 1px solid @card_line;
+    border-radius: 14px;
+    background: @card;
+}
+.setting-row { min-height: 38px; padding: 10px 0; margin: 0 16px; }
+.setting-row + .setting-row { border-top: 1px solid @divider; }
+.account-icon {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 9999px;
+    background: @accent_soft;
+    color: @accent_text;
+}
+.settings-footer { padding: 14px 24px; border-top: 1px solid @divider; }
+.settings-message { font-size: 0.89em; color: @muted; }
+.settings-message.error { color: @error; }
