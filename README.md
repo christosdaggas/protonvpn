@@ -4,7 +4,7 @@ An unofficial **Linux client for Proton VPN**, built with Rust, GTK4, and
 libadwaita. It uses your Proton account and connects through NetworkManager
 with WireGuard or OpenVPN.
 
-![Proton VPN connected to a server in Athens, with the map and the protection status](design/dark/connected.png)
+![Proton VPN app banner](docs/app.png)
 
 ## Install on Fedora
 
@@ -31,7 +31,7 @@ Choose **Open Proton VPN** from the tray to bring back the window.
 
 ## Screens
 
-![Proton VPN app banner](docs/app.png)
+![Proton VPN connected to a server in Athens, with the map and the protection status](design/dark/connected.png)
 
 Every screen of the interface design, in the dark and the light theme. The pictures are in
 [`design/`](design). The app follows this design with a few small differences.
